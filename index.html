@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>تطبيق طلبات الجملة | السمن والزيوت</title>
+<style>
+:root{--p:#0f766e;--pd:#115e59;--a:#f59e0b;--bg:#f1f5f9;--c:#fff;--t:#0f172a;--m:#64748b;--b:#e2e8f0;--d:#dc2626;--w:#16a34a}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Tahoma,Arial,sans-serif}
+body{background:var(--bg);color:var(--t);padding-bottom:95px;line-height:1.5}
+header{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;padding:16px;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.hi,.fc,.pg,.cbi{max-width:1100px;margin:0 auto}
+.ht{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.ht h1{font-size:1.15rem}
+.hb{background:rgba(255,255,255,.2);padding:4px 10px;border-radius:20px;font-size:.8rem}
+.sb{width:100%;padding:10px 14px;border:none;border-radius:10px;font-size:.95rem;outline:none}
+.fc{margin-top:12px;padding:0 16px}
+.ft,.bt{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.bt{margin-top:6px;gap:6px}
+.tb{background:#fff;border:1px solid var(--b);color:var(--t);padding:8px 16px;border-radius:99px;cursor:pointer;font-size:.9rem;font-weight:600;white-space:nowrap}
+.tb.active{background:var(--p);color:#fff;border-color:var(--p)}
+.bb{background:#e2e8f0;border:none;color:#334155;padding:5px 12px;border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:600;white-space:nowrap}
+.bb.active{background:var(--a);color:#fff}
+.pg{margin-top:12px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px}
+.pc{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.pc.ic{border-color:var(--p);box-shadow:0 0 0 2px rgba(15,118,110,.15)}
+.cm{display:flex;justify-content:space-between;margin-bottom:8px;font-size:.78rem}
+.st{background:#f1f5f9;color:#475569;padding:3px 8px;border-radius:6px;font-weight:700}
+.ct{background:#ccfbf1;color:var(--pd);padding:3px 8px;border-radius:6px;font-weight:600}
+.pt{font-size:1rem;font-weight:700;margin-bottom:6px}
+.ps{font-size:.85rem;color:var(--m);margin-bottom:10px;display:flex;gap:12px;flex-wrap:wrap}
+.pr{display:flex;justify-content:space-between;align-items:flex-end;padding-top:10px;border-top:1px dashed var(--b);margin-bottom:10px}
+.cp{font-size:1.15rem;font-weight:800;color:var(--p)}
+.cp span,.up{font-size:.8rem;color:var(--m);font-weight:500}
+.qc{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qb{display:flex;align-items:center;border:1px solid var(--b);border-radius:10px;overflow:hidden;flex:1}
+.qbtn{background:#f8fafc;border:none;width:42px;height:40px;font-size:1.2rem;font-weight:700;cursor:pointer;color:var(--p)}
+.qi{width:100%;height:40px;border:none;text-align:center;font-size:1rem;font-weight:700;outline:none;-moz-appearance:textfield}
+.qi::-webkit-inner-spin-button,.qi::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.is{font-size:.85rem;font-weight:700;color:var(--pd);min-width:85px;text-align:left}
+.cb{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--b);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:12px 16px;z-index:200}
+.cbi{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cc{font-size:.85rem;color:var(--m);display:block}
+.ctot{font-size:1.1rem;font-weight:800;color:var(--p)}
+.ocb{background:var(--p);color:#fff;border:none;padding:12px 20px;border-radius:10px;font-size:.95rem;font-weight:700;cursor:pointer}
+.ocb:disabled{background:#cbd5e1;cursor:not-allowed}
+.mo{position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:300;display:none;align-items:center;justify-content:center;padding:16px}
+.mo.open{display:flex}
+.md{background:#fff;width:100%;max-width:620px;max-height:90vh;border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+.mh{padding:14px 16px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center}
+.xbtn{background:#f1f5f9;border:none;width:34px;height:34px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+.mb{padding:16px;overflow-y:auto;flex:1}
+.cir{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--b);gap:10px}
+.rib{background:#fee2e2;color:var(--d);border:none;padding:5px 10px;border-radius:6px;font-size:.8rem;cursor:pointer;font-weight:600}
+.mf{margin-top:14px;background:#f8fafc;padding:12px;border-radius:12px;border:1px solid var(--b)}
+.fg{margin-bottom:8px}
+.fg label{display:block;font-size:.82rem;font-weight:600;margin-bottom:4px}
+.fg input,.fg textarea{width:100%;padding:8px 10px;border:1px solid var(--b);border-radius:8px;font-size:.9rem;outline:none}
+.mfoot{padding:14px 16px;border-top:1px solid var(--b);background:#fff;display:flex;flex-direction:column;gap:8px}
+.mtr{display:flex;justify-content:space-between;font-size:1.05rem;font-weight:800}
+.ab{display:flex;gap:8px;flex-wrap:wrap}
+.bw{flex:2;background:var(--w);color:#fff;border:none;padding:12px;border-radius:10px;font-size:.95rem;font-weight:700;cursor:pointer}
+.bs{flex:1;background:#e2e8f0;color:var(--t);border:none;padding:12px;border-radius:10px;font-size:.88rem;font-weight:700;cursor:pointer}
+.bc{background:transparent;color:var(--d);border:1px solid #fecaca;padding:8px;border-radius:8px;font-size:.85rem;cursor:pointer;width:100%;margin-top:6px}
+.es{text-align:center;padding:40px 16px;color:var(--m);grid-column:1/-1}
+@media print{header,.fc,.pg,.cb,.xbtn,.mf,.ab,.bc,.rib{display:none!important}.mo{position:static;background:none;display:block!important}.md{max-height:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hi">
+    <div class="ht"><h1>بوابة طلبات تجار الجملة</h1><span class="hb">سمن وزيوت - 22 صنف</span></div>
+    <input type="text" id="searchInput" class="sb" placeholder="ابحث باسم الصنف أو الكود (مثال: الهانم، 139، هلا، قلية)..." />
+  </div>
+</header>
+<div class="fc">
+  <div class="ft" id="categoryTabs">
+    <button class="tb active" data-cat="الكل">الكل (22)</button>
+    <button class="tb" data-cat="سمن">سمن</button>
+    <button class="tb" data-cat="زيت عباد">زيت عباد</button>
+    <button class="tb" data-cat="زيت قلية">زيت قلية</button>
+  </div>
+  <div class="bt" id="brandTabs">
+    <button class="bb active" data-brand="الكل">كل الماركات</button>
+    <button class="bb" data-brand="الهانم">الهانم</button>
+    <button class="bb" data-brand="الطازة">الطازة</button>
+    <button class="bb" data-brand="الساقية">الساقية</button>
+    <button class="bb" data-brand="هلا">هلا</button>
+    <button class="bb" data-brand="قلية">قلية</button>
+  </div>
+</div>
+<main class="pg" id="productsGrid"></main>
+<div class="cb">
+  <div class="cbi">
+    <div><span class="cc" id="cartCountText">لم يتم اختيار أصناف بعد</span><span class="ctot" id="cartTotalText">0.00 ج.م</span></div>
+    <button class="ocb" id="openCartBtn" disabled>مراجعة الطلب وإرساله</button>
+  </div>
+</div>
+<div class="mo" id="cartModal">
+  <div class="md">
+    <div class="mh"><h2>مراجعة فاتورة طلب الجملة</h2><button class="xbtn" id="closeModalBtn">&times;</button></div>
+    <div class="mb">
+      <div id="cartItemsList"></div>
+      <div class="mf">
+        <h3 style="font-size:.95rem;margin-bottom:8px">بيانات التاجر / المحل</h3>
+        <div class="fg"><label>اسم التاجر أو المحل *</label><input type="text" id="merchantName" placeholder="مثال: شركة النور للتجارة" /></div>
+        <div class="fg"><label>رقم الهاتف *</label><input type="tel" id="merchantPhone" placeholder="مثال: 010xxxxxxxx" /></div>
+        <div class="fg"><label>العنوان / المنطقة</label><input type="text" id="merchantAddress" placeholder="المحافظة - المركز - العنوان" /></div>
+        <div class="fg"><label>ملاحظات إضافية</label><textarea id="orderNotes" rows="2" placeholder="أي ملاحظات تخص التوصيل..."></textarea></div>
+      </div>
+      <button class="bc" id="clearCartBtn">تفريغ السلة بالكامل</button>
+    </div>
+    <div class="mfoot">
+      <div class="mtr"><span>إجمالي الفاتورة (<span id="modalTotalCartons">0</span> كرتونة):</span><span id="modalTotalPrice" style="color:var(--p)">0.00 ج.م</span></div>
+      <div class="ab">
+        <button class="bw" id="sendWhatsappBtn">إرسال الطلب عبر واتساب</button>
+        <button class="bs" id="copyOrderBtn">نسخ الفاتورة</button>
+        <button class="bs" id="printOrderBtn">طباعة</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const WHATSAPP_NUMBER = "201098778373";
+const PRODUCTS = [
+  ["139","سمن","الهانم","سمن الهانم 55 جم * 36 ساشيه","55 جم",36,"ساشيه",311],
+  ["244","سمن","الهانم","سمن الهانم 350 جم * 12 Stand up pouch","350 جم",12,"عبوة",576],
+  ["168","سمن","الهانم","سمن الهانم 650 جم * 6","650 جم",6,"عبوة",518.25],
+  ["206","سمن","الهانم","سمن الهانم 1.5 كجم * 4","1.5 كجم",4,"عبوة",748.75],
+  ["264","سمن","الهانم","سمن الهانم 2.5 كجم * 4","2.5 كجم",4,"عبوة",1171],
+  ["207","سمن","الهانم","سمن الهانم 4.250 كجم * 1","4.250 كجم",1,"صفيحة",478.5],
+  ["356","سمن","الهانم","سمن الهانم اصفر 11 كجم * 1","11 كجم",1,"صفيحة",1237],
+  ["366","سمن","الطازة","سمن الطازة 11 كجم * 1","11 كجم",1,"صفيحة",1172.5],
+  ["367","سمن","الطازة","سمن الطازة أصفر 11 كجم * 1","11 كجم",1,"صفيحة",1172.5],
+  ["202","سمن","الساقية","سمن الساقية أبيض 750 جم * 6 - Body sleeve","750 جم",6,"عبوة",530],
+  ["277","سمن","الساقية","سمن الساقية أبيض 1.450 كجم * 6 Body Sleeve","1.450 كجم",6,"عبوة",1008],
+  ["201","سمن","الساقية","سمن الساقية أصفر 750 جم * 6 - Body sleeve","750 جم",6,"عبوة",530],
+  ["223","سمن","الساقية","سمن الساقية أصفر 1.450 كجم * 6 Body Sleeve","1.450 كجم",6,"عبوة",1008],
+  ["640","زيت عباد","هلا","هلا عباد 0.5 لتر * 12","0.5 لتر",12,"زجاجة",748.75],
+  ["795","زيت عباد","هلا","هلا عباد 0.700 لتر * 12","0.700 لتر",12,"زجاجة",1025.3],
+  ["533","زيت عباد","هلا","عباد هلا 1.5 لتر * 6","1.5 لتر",6,"زجاجة",1065.5],
+  ["534","زيت عباد","هلا","عباد هلا 2.100 لتر * 4","2.100 لتر",4,"زجاجة",979.25],
+  ["597","زيت عباد","هلا","عباد هلا 5 لتر * 2","5 لتر",2,"جركن",1142.3],
+  ["1223","زيت قلية","قلية","زيت قليه 0.700 لتر * 12","0.700 لتر",12,"زجاجة",864],
+  ["1208","زيت قلية","قلية","قلية 1 لتر * 12","1 لتر",12,"زجاجة",1152],
+  ["1224","زيت قلية","قلية","زيت قليه 2.1 لتر * 4","2.1 لتر",4,"زجاجة",787.25],
+  ["1274","زيت قلية","قلية","قلية 4.5 لتر * 4","4.5 لتر",4,"جركن",1670.3]
+].map(([sku,category,brand,name,weight,packCount,unitType,price])=>({sku,category,brand,name,weight,packCount,unitType,price}));
+
+let state={category:"الكل",brand:"الكل",search:"",cart:JSON.parse(localStorage.getItem("wholesale_cart")||"{}")};
+const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const save=()=>localStorage.setItem("wholesale_cart",JSON.stringify(state.cart));
+function upd(sku,v){const q=Math.max(0,parseInt(v,10)||0);q?state.cart[sku]=q:delete state.cart[sku];save();render();bar()}
+function stats(){let c=0,p=0,i=0;for(const[k,q]of Object.entries(state.cart)){const x=PRODUCTS.find(a=>a.sku===k);if(x&&q>0){i++;c+=q;p+=x.price*q}}return{i,c,p}}
+function bar(){const{i,c,p}=stats();$("cartCountText").textContent=c?`${i} صنف | إجمالي ${c} كرتونة`:"لم يتم اختيار أصناف بعد";$("cartTotalText").textContent=fmt(p)+" ج.م";$("openCartBtn").disabled=!c}
+function render(){
+  const q=state.search.trim().toLowerCase(),g=$("productsGrid");
+  const list=PRODUCTS.filter(p=>(state.category==="الكل"||p.category===state.category)&&(state.brand==="الكل"||p.brand===state.brand)&&(!q||p.name.toLowerCase().includes(q)||p.sku.includes(q)||p.brand.toLowerCase().includes(q)));
+  g.innerHTML="";
+  if(!list.length){g.innerHTML='<div class="es">لا توجد أصناف مطابقة لبحثك.</div>';return}
+  list.forEach(p=>{
+    const qty=state.cart[p.sku]||0,d=document.createElement("div");
+    d.className=`pc ${qty?"ic":""}`;
+    d.innerHTML=`<div><div class="cm"><span class="st">كود: ${p.sku}</span><span class="ct">${p.category} • ${p.brand}</span></div><div class="pt">${p.name}</div><div class="ps"><span>الوزن: <b>${p.weight}</b></span><span>التعبئة: <b>${p.packCount} ${p.unitType}</b></span></div></div><div><div class="pr"><div class="cp">${fmt(p.price)} <span>ج.م / كرتونة</span></div><div class="up">سعر الوحدة: ${(p.price/p.packCount).toFixed(2)} ج.م</div></div><div class="qc"><div class="qb"><button class="qbtn m">-</button><input class="qi" type="number" min="0" value="${qty}" /><button class="qbtn pl">+</button></div><div class="is">${qty?fmt(p.price*qty)+" ج.م":""}</div></div></div>`;
+    d.querySelector(".m").onclick=()=>upd(p.sku,qty-1);
+    d.querySelector(".pl").onclick=()=>upd(p.sku,qty+1);
+    d.querySelector(".qi").onchange=e=>upd(p.sku,e.target.value);
+    g.appendChild(d);
+  });
+}
+function modal(){
+  const l=$("cartItemsList");l.innerHTML="";
+  const es=Object.entries(state.cart).filter(([,q])=>q>0);
+  if(!es.length){$("cartModal").classList.remove("open");return}
+  es.forEach(([k,q])=>{
+    const p=PRODUCTS.find(x=>x.sku===k);if(!p)return;
+    const r=document.createElement("div");r.className="cir";
+    r.innerHTML=`<div><div style="font-weight:700;font-size:.92rem">[${p.sku}] ${p.name}</div><div style="font-size:.82rem;color:var(--m)">${q} كرتونة × ${fmt(p.price)} = <b>${fmt(q*p.price)} ج.م</b></div></div><button class="rib">حذف</button>`;
+    r.querySelector(".rib").onclick=()=>{upd(k,0);modal()};l.appendChild(r);
+  });
+  const{c,p}=stats();$("modalTotalCartons").textContent=c;$("modalTotalPrice").textContent=fmt(p)+" ج.م";
+}
+function orderTxt(){
+  const n=$("merchantName").value.trim()||"غير محدد",ph=$("merchantPhone").value.trim()||"غير محدد",ad=$("merchantAddress").value.trim()||"غير محدد",nt=$("orderNotes").value.trim(),{c,p}=stats();
+  const lines=["🛒 *طلب جملة جديد*","━━━━━━━━━━━━━━",`👤 *التاجر / المحل:* ${n}`,`📞 *الهاتف:* ${ph}`,`📍 *العنوان:* ${ad}`,"━━━━━━━━━━━━━━","*تفاصيل الأصناف:*"];
+  Object.entries(state.cart).forEach(([k,q])=>{const x=PRODUCTS.find(a=>a.sku===k);if(x&&q>0)lines.push(`• كود (${x.sku}) | ${x.name}`,`  الكمية: ${q} كرتونة × ${x.price} = *${fmt(q*x.price)} ج.م*`)});
+  lines.push("━━━━━━━━━━━━━━",`📦 *إجمالي الكراتين:* ${c} كرتونة`,`💰 *الإجمالي المطلوب:* ${fmt(p)} ج.م`);
+  if(nt)lines.push(`📝 *ملاحظات:* ${nt}`);return lines.join("\n");
+}
+$("searchInput").oninput=e=>{state.search=e.target.value;render()};
+$("categoryTabs").onclick=e=>{if(!e.target.dataset.cat)return;document.querySelectorAll(".tb").forEach(b=>b.classList.remove("active"));e.target.classList.add("active");state.category=e.target.dataset.cat;render()};
+$("brandTabs").onclick=e=>{if(!e.target.dataset.brand)return;document.querySelectorAll(".bb").forEach(b=>b.classList.remove("active"));e.target.classList.add("active");state.brand=e.target.dataset.brand;render()};
+$("openCartBtn").onclick=()=>{modal();$("cartModal").classList.add("open")};
+$("closeModalBtn").onclick=()=>$("cartModal").classList.remove("open");
+$("cartModal").onclick=e=>{if(e.target===$("cartModal"))$("cartModal").classList.remove("open")};
+$("clearCartBtn").onclick=()=>{if(confirm("هل تريد تفريغ السلة؟")){state.cart={};save();render();bar();$("cartModal").classList.remove("open")}};
+$("sendWhatsappBtn").onclick=()=>{if(!$("merchantName").value.trim()||!$("merchantPhone").value.trim()){alert("يرجى إدخال اسم التاجر ورقم الهاتف أولاً.");return}window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(orderTxt())}`,"_blank")};
+$("copyOrderBtn").onclick=async()=>{try{await navigator.clipboard.writeText(orderTxt());alert("تم نسخ الفاتورة!")}catch{alert("استخدم زر واتساب أو طباعة.")}};
+$("printOrderBtn").onclick=()=>window.print();
+render();bar();
+</script>
+</body>
+</html>
